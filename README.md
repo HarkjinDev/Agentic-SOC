@@ -233,11 +233,13 @@ docker compose --profile agent exec -T soc-web python -c "import sqlite3; c=sqli
 
 ## Third-party skills
 
-기본 배포에는 **Local Skill 16개 + Upstream Skill 818개**가 포함됩니다. Upstream Skill은 외부 커뮤니티 자료이며 **스크립트 자동 실행을 기본적으로 허용하지 않습니다**. 
-출처·라이선스는 `skills/upstream/UPSTREAM_LICENSE`, `source-lock.json` 및 각 Skill의 `LICENSE` 파일을 확인하세요.
-스킬 출처: https://github.com/mukul975/anthropic-cybersecurity-skills
+기본 배포에는 **Local Skill 16개 + Upstream Skill 818개**가 포함됩니다. 
 
-저장소에는 전체 코드에 적용되는 별도의 루트 `LICENSE` 파일이 없으므로, Upstream 자료의 라이선스를 프로젝트 전체의 사용 허가로 해석하지 마세요.
+Upstream Skill은 외부 커뮤니티 자료이며 **스크립트 자동 실행을 기본적으로 허용하지 않습니다**. 
+
+출처·라이선스는 `skills/upstream/UPSTREAM_LICENSE`, `source-lock.json` 및 각 Skill의 `LICENSE` 파일을 확인하세요.
+
+스킬 출처: https://github.com/mukul975/anthropic-cybersecurity-skills
 
 ---
 
