@@ -17,7 +17,7 @@ ROOT → L1 → L2 → L3 역할별 AI 분석, 읽기 전용 Harness 도구, 근
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square)
 ![Scope](https://img.shields.io/badge/scope-synthetic%20PoC-64748b?style=flat-square)
 
-[Overview](#overview) · [Quick start](#quick-start) · [Usage](#usage) · [Architecture](#architecture) · [Cases](#cases) · [Verification](#verification) · [Safety](#safety--scope)
+[Overview](#overview) · [Quick start](#quick-start) · [Usage](#usage) · [Web UI](#web-ui--실제-화면-구성-v102) · [Architecture](#architecture) · [Cases](#cases) · [Verification](#verification) · [Safety](#safety--scope)
 
 </div>
 
@@ -106,6 +106,32 @@ docker compose --profile agent --profile ollama up -d --build
 Ollama 모델 설치·실행 준비 및 역할별 모델 선택은 별도로 필요합니다. 기존 호스트 Ollama 또는 원격 Ollama API 연결도 웹 설정에서 구성할 수 있습니다.
 
 </details>
+
+## Web UI — 실제 화면 구성 (v1.0.2)
+
+아래는 로컬에서 실행한 **Agentic SOC v1.0.2**의 화면을 기준으로 정리한 기능 구성입니다. 화면은 프로젝트의 운영 UI이며, [정적 포트폴리오](https://harkjindev.github.io/Agentic-SOC/)와 구분됩니다. 표시된 사례 수와 모델 평가 결과 등은 로컬 DB와 실행 이력에 따라 달라집니다.
+
+| 화면 | 실제 UI 기능 및 구성 |
+| --- | --- |
+| **01 · 대시보드** | 전체 케이스 수, Skill 수(로컬 16·외부 818), L1/L2/L3 분석 단계, 실행 중 Agent 및 최근 활동 확인 |
+| **02 · 케이스·이벤트** | 합성 시나리오 3개 또는 JSON 직접 입력, Docker Agent / Demo rules 엔진, Sequential / Coordinator 선택, 타임라인·Finding·Markdown 보고서 확인 |
+| **03 · 모델 평가** | L1/L2/L3 레벨별 모델 실행 기록과 성능 비교, 케이스별 완료 분석 비교 |
+| **04 · Skill 라이브러리** | 총 834개 Skill 검색·필터링, 로컬/Upstream 구분, Skill 내용 및 접근 정책 확인 |
+| **05 · ATT&CK 라이브러리** | 오프라인 Enterprise ATT&CK 기법 검색, 전술 필터, 기법 ID·설명 확인 |
+| **06 · 환경 설정** | Ollama, OpenAI, Anthropic, Gemini, OpenRouter 제공자 선택, ROOT/L1/L2/L3 모델 구성, API 키·연결 상태·읽기 전용 도구 확인 |
+
+```mermaid
+flowchart LR
+    UI["Agentic SOC Web UI"]
+    UI --> DASH["Dashboard<br/>Cases · Skills · Agent status"]
+    UI --> CASE["Cases & Events<br/>Sample JSON · Engines · Runs"]
+    UI --> EVAL["Model Evaluation<br/>L1/L2/L3 · Case comparison"]
+    UI --> SKILL["Skill Library<br/>Local 16 · Upstream 818"]
+    UI --> ATTACK["ATT&CK Library<br/>Offline enterprise catalog"]
+    UI --> CONFIG["Model Settings<br/>Providers · API · Tool status"]
+```
+
+**화면 구성 해석 시 주의:** 스크린샷의 '로컬 API 연결됨'은 웹 앱과 로컬 API 사이의 연결 상태이며, 외부 LLM API 요청이나 모든 Agent 분석의 성공을 뜻하지 않습니다. 실행 이력이 없는 초기 설치에서는 케이스 수 및 모델 평가 차트가 비어 있을 수 있습니다. 화면의 Skill 카탈로그 등록 수와 실제 자동 실행 허용 범위도 서로 다릅니다.
 
 ## Architecture
 
