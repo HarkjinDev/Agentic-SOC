@@ -15,8 +15,6 @@ ROOT → L1 → L2 → L3 역할별 AI 분석, 읽기 전용 Harness 도구, 근
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square)
 ![Scope](https://img.shields.io/badge/scope-synthetic%20PoC-64748b?style=flat-square)
 
-**Portfolio:** [프로젝트 소개](portfolio/index.html) · [아키텍처 구상 및 구현 검증](portfolio/Agentic_SOC_Architecture_Portfolio.html) · [9개 실행 기록 데모](portfolio/Agentic_SOC_Execution_Portfolio_Demo.html)
-
 [Overview](#overview) · [Quick start](#quick-start) · [Usage](#usage) · [Architecture](#architecture) · [Cases](#cases) · [Verification](#verification) · [Safety](#safety--scope)
 
 </div>
