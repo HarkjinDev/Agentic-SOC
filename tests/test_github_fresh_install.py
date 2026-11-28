@@ -106,6 +106,9 @@ def test_check_install_disallows_remote_targets():
 def test_ci_and_local_sources_only():
     assert (ROOT / '.github/workflows/ci.yml').is_file()
     assert not list(ROOT.glob('UPGRADE*.md'))
-    assert not (ROOT / 'portfolio').exists()
+    # The public Pages portfolio is documentation, not a runtime credential source.
+    assert (ROOT / 'portfolio/index.html').is_file()
+    assert (ROOT / 'portfolio/Agentic_SOC_Architecture_Portfolio.html').is_file()
+    assert (ROOT / 'portfolio/Agentic_SOC_Execution_Portfolio_Demo.html').is_file()
     assert {p.stem for p in (ROOT/'samples').glob('*.json')} == {
         'portfolio-identity-001', 'portfolio-exfil-002', 'portfolio-auth-003'}
