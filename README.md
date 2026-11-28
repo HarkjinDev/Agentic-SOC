@@ -124,12 +124,14 @@ Ollama 모델 설치·실행 준비 및 역할별 모델 선택은 별도로 필
 
 <table>
   <tr>
-    <td align="center" width="33%"><strong>01 · 대시보드</strong><br/><a href="app/web/screenshots/01-dashboard.jpg"><img src="app/web/screenshots/01-dashboard.jpg" alt="Agentic SOC 대시보드 — 운영 현황, 분석 흐름 및 실행 중 Agent" width="100%"/></a></td>
-    <td align="center" width="33%"><strong>02 · 케이스 분석</strong><br/><a href="app/web/screenshots/02-case-analysis.jpg"><img src="app/web/screenshots/02-case-analysis.jpg" alt="Agentic SOC 케이스 분석 — 샘플 시나리오, 실행 엔진, 분석 타임라인" width="100%"/></a></td>
-    <td align="center" width="33%"><strong>03 · 모델 평가</strong><br/><a href="app/web/screenshots/03-model-evaluation.jpg"><img src="app/web/screenshots/03-model-evaluation.jpg" alt="Agentic SOC 모델 평가 — 레벨별 성능 및 케이스별 비교" width="100%"/></a></td>
+    <td align="center" width="50%"><strong>01 · 대시보드</strong><br/><a href="app/web/screenshots/01-dashboard.jpg"><img src="app/web/screenshots/01-dashboard.jpg" alt="Agentic SOC 대시보드 — 운영 현황, 분석 흐름 및 실행 중 Agent" width="100%"/></a></td>
+    <td align="center" width="50%"><strong>02 · 케이스 분석</strong><br/><a href="app/web/screenshots/02-case-analysis.jpg"><img src="app/web/screenshots/02-case-analysis.jpg" alt="Agentic SOC 케이스 분석 — 샘플 시나리오, 실행 엔진, 분석 타임라인" width="100%"/></a></td>
   </tr>
   <tr>
+    <td align="center" width="50%"><strong>03 · 모델 평가</strong><br/><a href="app/web/screenshots/03-model-evaluation.jpg"><img src="app/web/screenshots/03-model-evaluation.jpg" alt="Agentic SOC 모델 평가 — 레벨별 성능 및 케이스별 비교" width="100%"/></a></td>
     <td align="center"><strong>04 · Skill 라이브러리</strong><br/><a href="app/web/screenshots/04-skill-library.jpg"><img src="app/web/screenshots/04-skill-library.jpg" alt="Agentic SOC Skill 라이브러리 — 스킬 검색 및 접근 정책" width="100%"/></a></td>
+  </tr>
+  <tr>
     <td align="center"><strong>05 · ATT&CK 라이브러리</strong><br/><a href="app/web/screenshots/05-attack-library.jpg"><img src="app/web/screenshots/05-attack-library.jpg" alt="Agentic SOC ATT&CK 라이브러리 — 오프라인 기법 검색" width="100%"/></a></td>
     <td align="center"><strong>06 · 환경 설정</strong><br/><a href="app/web/screenshots/06-model-settings.jpg"><img src="app/web/screenshots/06-model-settings.jpg" alt="Agentic SOC 환경 설정 — 모델 제공자, 역할별 모델 및 도구 상태" width="100%"/></a></td>
   </tr>
