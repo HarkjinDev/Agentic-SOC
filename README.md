@@ -131,7 +131,7 @@ flowchart LR
 | **Harness** | 허용된 읽기 전용 도구, 호출 범위와 감사 기록 |
 | **Fact / Finding** | 원시 근거와 분석적 판단을 구분하여 기록 |
 
-이 구현은 **ROOT/L1/L2/L3 단계형 PoC**입니다. 별도의 아키텍처 구상안에 포함된 지속형 Triple-Graph, 승인 기반 실제 SOAR 대응, 조치 후 검증까지 모두 구현했다고 주장하지 않습니다.
+이 구현은 **ROOT/L1/L2/L3 단계형 PoC**입니다. 
 
 ## Cases
 
@@ -141,7 +141,9 @@ flowchart LR
 | **CASE-EXFIL-002** | `samples/portfolio-exfil-002.json` | 대용량 외부 업로드, 압축 도구, DLP 이벤트와 정상 업무 가능성 |
 | **CASE-AUTH-003** | `samples/portfolio-auth-003.json` | 여러 계정의 인증 실패 후 성공과 Password Spraying 가능성 |
 
-시나리오의 IP·계정·도메인과 이벤트는 **합성 테스트 데이터**입니다. 단순한 시간적 인접성이나 같은 출발지 IP만으로 공격자의 동일성 또는 실제 침해를 확정하지 않습니다.
+시나리오의 IP·계정·도메인과 이벤트는 **합성 테스트 데이터**입니다. 
+
+단순한 시간적 인접성이나 같은 출발지 IP만으로 공격자의 동일성 또는 실제 침해를 확정하지 않습니다.
 
 ## Evidence & outputs
 
@@ -154,24 +156,21 @@ flowchart LR
 - **ATT&CK hypotheses:** 관측 행위에 대한 전술·기법 후보
 - **Markdown export:** 사건별 보고서 저장
 
-> [!NOTE]
-> GitHub에서 처음 설치하면 **SQLite 케이스 0건·실행 이력 0건**으로 시작합니다. 기존 포트폴리오에서 확보한 9개 모델 실행 기록은 이 공개 소스의 초기 DB에 포함되지 않습니다.
-
 ## Repository structure
 
 ```text
 Agentic-SOC/
-├── app/                 # FastAPI, Web UI, orchestration, Fact/Finding
-├── agents/              # Docker Agent configuration
-├── samples/             # 3 synthetic investigation cases
+├── app/                     # FastAPI, Web UI, orchestration, Fact/Finding
+├── agents/                  # Docker Agent configuration
+├── samples/                 # 3 synthetic investigation cases
 ├── skills/
-│   ├── local/           # 16 project-local Skills
-│   └── upstream/        # 818 third-party Skills
-├── attack-data/         # Offline MITRE ATT&CK data
-├── scripts/             # Init, install check, smoke tests
-├── tests/               # Regression and clean-install tests
-├── app/web/             # Web UI and README visual assets
-├── .github/workflows/   # Continuous integration
+│   ├── local/               # 16 project-local Skills
+│   └── upstream/            # 818 third-party Skills
+├── attack-data/             # Offline MITRE ATT&CK data
+├── scripts/                 # Init, install check, smoke tests
+├── tests/                   # Regression and clean-install tests
+├── app/web/                 # Web UI and README visual assets
+├── .github/workflows/       # Continuous integration
 ├── compose.yaml
 ├── Dockerfile
 └── README.md
