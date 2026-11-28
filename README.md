@@ -221,18 +221,19 @@ docker compose --profile agent exec -T soc-web python -c "import sqlite3; c=sqli
 | --- | --- |
 | **데이터** | 제공된 합성 로그·시나리오 중심 |
 | **탐지/조사** | AI 역할 분담과 읽기 전용 도구 기반 조사 |
-| **실제 조치** | 방화벽 차단·계정 정지·SOAR 조치 **미구현** |
-| **그래프/메모리** | 설계 구상안의 지속형 Triple-Graph **미구현** |
 | **LLM 검증** | 모델별 분석 결과는 추가 검토가 필요한 가설 |
-| **접근 방식** | 기본 호스트 포트는 `127.0.0.1` 바인딩 |
 
 **개인 API 키와 운영 로그를 공개 저장소에 업로드하지 마세요.** `.env`, SQLite, 암호화 키 및 실행 기록은 Git 추적 대상에서 제외해야 합니다.
 
-컨테이너 중지는 `docker compose --profile agent down`으로 수행할 수 있습니다. **기존 데이터 보존을 위해 `docker compose down -v`와 `docker volume prune`은 사용하지 마세요.**
+컨테이너 중지는 `docker compose --profile agent down`으로 수행할 수 있습니다.
+
+**기존 데이터 보존을 위해 `docker compose down -v`와 `docker volume prune`은 사용하지 마세요.**
 
 ## Third-party skills
 
-기본 배포에는 **Local Skill 16개 + Upstream Skill 818개**가 포함됩니다. Upstream Skill은 외부 커뮤니티 자료이며 **스크립트 자동 실행을 기본적으로 허용하지 않습니다**. 출처·라이선스는 `skills/upstream/UPSTREAM_LICENSE`, `source-lock.json` 및 각 Skill의 `LICENSE` 파일을 확인하세요.
+기본 배포에는 **Local Skill 16개 + Upstream Skill 818개**가 포함됩니다. Upstream Skill은 외부 커뮤니티 자료이며 **스크립트 자동 실행을 기본적으로 허용하지 않습니다**. 
+출처·라이선스는 `skills/upstream/UPSTREAM_LICENSE`, `source-lock.json` 및 각 Skill의 `LICENSE` 파일을 확인하세요.
+스킬 출처: https://github.com/mukul975/anthropic-cybersecurity-skills
 
 저장소에는 전체 코드에 적용되는 별도의 루트 `LICENSE` 파일이 없으므로, Upstream 자료의 라이선스를 프로젝트 전체의 사용 허가로 해석하지 마세요.
 
