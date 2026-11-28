@@ -36,7 +36,9 @@ ROOT → L1 → L2 → L3 역할별 AI 분석, 읽기 전용 Harness 도구, 근
 
 ## Quick start
 
-**요구사항:** Git, Docker Desktop 또는 Docker Engine + Compose v2, Python 3.12 이상 권장. Docker 이미지 다운로드를 위한 네트워크가 필요합니다. 아래 명령은 **macOS / Linux** 기준입니다.
+**요구사항:** Git, Docker Desktop 또는 Docker Engine + Compose v2, Python 3.12 이상 권장. 
+
+Docker 이미지 다운로드를 위한 네트워크가 필요합니다. 아래 명령은 **macOS / Linux** 기준입니다.
 
 ```bash
 git clone https://github.com/HarkjinDev/Agentic-SOC.git
