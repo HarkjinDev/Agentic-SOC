@@ -20,35 +20,8 @@
 @media print{.submission-nav{display:none!important}}
 </style>
 <style id="submission-demo-adjustments">.app{min-height:calc(100vh - 60px)}.sidebar{top:60px;height:calc(100vh - 60px)}@media(max-width:720px){.sidebar{position:static;height:auto}.app{min-height:0}}</style>
-<style id="pfe-editor-style">
-/* Agentic SOC portfolio self-contained visual editor */
-#pfe-toolbar{position:sticky;top:0;z-index:2147483640;display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:10px 15px;background:#f8fafc;border-bottom:1px solid #ced8df;color:#293842;font:12px/1.5 system-ui,-apple-system,"Noto Sans KR",sans-serif;box-shadow:0 2px 8px #12243312}
-#pfe-toolbar button{cursor:pointer;color:#273947;background:#fff;border:1px solid #bac8d2;border-radius:6px;padding:7px 11px;min-height:35px;font:600 12px/1.4 inherit;line-height:1.4;white-space:nowrap}
-#pfe-toolbar button:hover{background:#eaf1f5}
-#pfe-toolbar button:disabled{opacity:.4;cursor:not-allowed}
-#pfe-toolbar #pfe-toggle{background:#243a48;color:#fff;border-color:#243a48}
-#pfe-toolbar #pfe-export-read{background:#e6f4ef;color:#155f47;border-color:#9fd2c0}
-#pfe-toolbar .pfe-spacer{flex:1;min-width:7px}
-#pfe-toolbar .pfe-sep{width:1px;height:20px;background:#c8d4da;margin:0 3px}
-#pfe-toolbar .pfe-status{font-size:11px;color:#546876;white-space:normal}
-#pfe-hint{display:none;position:sticky;top:54px;z-index:2147483639;padding:7px 18px;background:#e8f4fa;color:#27536a;font:12px/1.6 system-ui,-apple-system,sans-serif;border-bottom:1px solid #bad4e3}
-html.pfe-editing #pfe-hint{display:block}
-html.pfe-editing .pfe-selected{outline:2px dashed #23a9c2!important;outline-offset:3px;cursor:text!important;background-color:rgba(62,183,204,.09)!important;min-height:1em}
-html.pfe-editing a:not(#pfe-toolbar a),html.pfe-editing button:not(#pfe-toolbar button){cursor:text}
-#pfe-toast{position:fixed;right:22px;bottom:24px;z-index:2147483646;background:#18394a;color:#fff;border-radius:9px;padding:11px 15px;box-shadow:0 8px 28px #0004;font:12px system-ui,-apple-system,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s}
-#pfe-toast.pfe-show{opacity:1}
-.pfe-download-guide{display:none}
-@media(max-width:650px){#pfe-toolbar{padding:8px 10px;gap:5px}#pfe-toolbar button{padding:6px 8px;min-height:31px;font-size:11px}#pfe-toolbar .pfe-spacer{display:none}#pfe-hint{top:105px}}
-@media print{#pfe-toolbar,#pfe-hint,#pfe-toast{display:none!important}.pfe-selected{outline:0!important}}
-body:has(.submission-nav) #pfe-toolbar{background:#f6f9fb}
-body:has(.app) #pfe-toolbar{background:#171f2c;color:#e6eaf2;border-bottom-color:#324154;box-shadow:none}
-body:has(.app) #pfe-toolbar button{background:#273449;color:#e3e9f3;border-color:#46546a}
-body:has(.app) #pfe-toolbar #pfe-toggle{background:#456da7;color:white}
-body:has(.app) #pfe-toolbar #pfe-export-read{background:#153d3a;color:#97e3cf;border-color:#276b62}
-body:has(.app) #pfe-toolbar .pfe-status{color:#b8c7d7}
-body:has(.app) #pfe-hint{background:#1d3643;color:#c8e6f3;border-color:#2d5668}
-</style></head>
-<body><div aria-label="포트폴리오 편집 도구" data-pfe-ignore="1" id="pfe-toolbar"><button id="pfe-toggle">편집 시작</button><button disabled="" id="pfe-bold">선택 글자 굵게</button><button disabled="" id="pfe-link">링크 삽입/변경</button><span class="pfe-sep"></span><button id="pfe-save">현재 내용 저장</button><button id="pfe-export-edit">편집 HTML 저장</button><button id="pfe-export-read">최종 읽기용 저장</button><button id="pfe-print">PDF 인쇄</button><button id="pfe-reset">원고 복원</button><span class="pfe-spacer"></span><span class="pfe-status" id="pfe-status" role="status">읽기 모드</span></div><div data-pfe-ignore="1" id="pfe-hint">수정할 제목·문단·카드·표의 문구를 클릭하세요. 실제 원본 9개 실행 보고서는 변경되지 않습니다. 수정 후 <b>편집 HTML 저장</b> 또는 <b>최종 읽기용 저장</b>을 선택하세요.</div><div data-pfe-ignore="1" id="pfe-toast" role="status"></div>
+</head>
+<body>
 <nav class="submission-nav" aria-label="Agentic SOC 제출 포트폴리오 공통 메뉴"><a class="submission-brand" href="index.html" title="포트폴리오 시작 화면"><b>AS</b><span>AGENTIC SOC <span style="font-weight:400;color:#92abb4">/ PORTFOLIO</span></span></a><div class="submission-links"><a href="index.html">프로젝트 홈</a><a href="Agentic_SOC_Architecture_Portfolio.html">아키텍처 구상안</a><a href="Agentic_SOC_Execution_Portfolio_Demo.html" aria-current="page">실행 결과 데모</a><a href="https://github.com/HarkjinDev/Agentic-SOC" target="_blank" rel="noopener noreferrer">GitHub 소스 ↗</a></div></nav>
 <div class="app">
   <aside class="sidebar" aria-label="포트폴리오 메뉴">
@@ -221,9 +194,9 @@ init();
 const storeEl=document.getElementById('pfe-snapshot');
 let saved={};try{saved=JSON.parse(storeEl.textContent||'{}')}catch(_){}
 const state={patches:saved.patches||{},base:saved.base||{},links:saved.links||{},baseLinks:saved.baseLinks||{}};
-const editable=!!document.getElementById('pfe-toolbar');
+const editable=!!document.getElementById('pfe-editor-script');
 const page=document.documentElement.dataset.pfePage||'page';
-const storeKey='agentic-soc-pfe-v3-filled-'+page;
+const storeKey='agentic-soc-pfe-v2-'+page;
 if(editable){try{const local=JSON.parse(localStorage.getItem(storeKey)||'null');if(local&&local.patches&&local.base) {state.patches=local.patches;state.base=local.base;state.links=local.links||{};state.baseLinks=local.baseLinks||{};}}catch(_){}}
 const ROOT_ID={home:'top',architecture:'article',execution:'app'}[page];
 let busy=false,scheduled=false,selected=null;
@@ -273,95 +246,4 @@ window.__pfe={state,editable,page,write,apply,schedule,keyFor,setSelected,clearS
 apply();
 })();</script>
 
-<script id="pfe-editor-script">(function(){
-'use strict';
-const P=window.__pfe;if(!P)return;
-const $=id=>document.getElementById(id);
-const status=$('pfe-status'),toggle=$('pfe-toggle'),bold=$('pfe-bold'),link=$('pfe-link');
-let editing=false,selected=null,timer=null,lastRange=null;
-const originalName={home:'index.html',architecture:'Agentic_SOC_Architecture_Portfolio.html',execution:'Agentic_SOC_Execution_Portfolio_Demo.html'}[P.page];
-function toast(s){const t=$('pfe-toast');t.textContent=s;t.classList.add('pfe-show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('pfe-show'),2600)}
-function setStatus(s){status.textContent=s}
-function flush(){if(selected){P.patch(selected);selected.removeAttribute('contenteditable');selected.classList.remove('pfe-selected');selected.removeAttribute('data-pfe-base');selected=null;P.clearSelection();}clearTimeout(timer)}
-function chooseTarget(target){
- if(!(target instanceof Element)||P.controls(target))return null;
- if(target.closest('#pfe-toolbar'))return null;
- const block=target.closest('h1,h2,h3,h4,h5,h6,p,li,td,th,blockquote,figcaption,summary,dt,dd');
- if(block&&!P.controls(block))return block;
- const inline=target.closest('a,button,label,span,small,strong,b,em');
- if(inline&&!P.controls(inline))return inline;
- let n=target;
- while(n&&n!==document.body){if(P.controls(n))return null;
-  if(n.matches('div,.eyebrow') && [...n.childNodes].some(x=>x.nodeType===Node.TEXT_NODE && x.textContent.trim()) && n.querySelectorAll('button,a,input,select').length===0)return n;
-  n=n.parentElement;
- }
- return null;
-}
-function select(el){if(selected===el)return;
- flush();const k=P.keyFor(el);
- if(!(k in P.state.base)){P.state.base[k]=el.innerHTML;P.write()}
- el.dataset.pfeBase=P.state.base[k];
- selected=el;P.setSelected(el);el.classList.add('pfe-selected');
- if(el.matches('button,input')){
-  const value=prompt('이 문구를 수정하세요.',el.textContent);
-  if(value!==null){el.textContent=value;P.patch(el);setStatus('문구 수정됨 · HTML로 저장하세요');}
-  flush();return;
- }
- el.setAttribute('contenteditable','true');
- el.focus();
- setStatus('텍스트 편집 중 · 변경사항은 브라우저에 자동 저장됩니다');
-}
-function mode(on){if(!on)flush();editing=on;document.documentElement.classList.toggle('pfe-editing',on);
- toggle.textContent=on?'편집 종료':'편집 시작';bold.disabled=!on;link.disabled=!on;
- if(!on)setStatus('읽기 모드 · 편집 내용은 이 브라우저에 보관됩니다');
- else setStatus('편집 중 · 수정할 텍스트를 클릭하세요');
-}
-function persist(){if(selected)P.patch(selected); const ok=P.save();setStatus(ok?'브라우저 저장 완료 · HTML로 내보내 최종 보관':'브라우저 저장 불가 · HTML로 내보내세요');toast(ok?'편집 내용을 브라우저에 저장했습니다':'HTML 내보내기로 수정본을 보관하세요')}
-function download(name,data){const blob=new Blob([data],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
-function exportHtml(readonly){flush();P.save();const snapshot=P.getState();
- const copy=document.documentElement.cloneNode(true);
- const data=copy.querySelector('#pfe-snapshot');if(data)data.textContent=JSON.stringify(snapshot).replace(/</g,'\\u003c');
- // Restore clean source values; runtime reapplies all visual edits after rendering.
- for(const el of [...copy.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,th,td,summary,span,small,strong,b,em,label,a,button,.eyebrow,.kpi-number,.metric-number,.stat-value')]){
-  if(el.closest('#pfe-toolbar, #pfe-hint, #pfe-toast'))continue;
-  const key=P.keyFor(el);if(Object.prototype.hasOwnProperty.call(snapshot.base,key))el.innerHTML=snapshot.base[key];
-  if(el.matches('a') && Object.prototype.hasOwnProperty.call(snapshot.baseLinks,key))el.setAttribute('href',snapshot.baseLinks[key]);
-  el.removeAttribute('contenteditable');el.classList.remove('pfe-selected');el.removeAttribute('data-pfe-base');
- }
- copy.classList.remove('pfe-editing');
- const caption=copy.querySelector('#pfe-status');if(caption)caption.textContent='읽기 모드';
- const t=copy.querySelector('#pfe-toggle');if(t)t.textContent='편집 시작';
- for(const id of ['pfe-bold','pfe-link']){const b=copy.querySelector('#'+id);if(b)b.disabled=true;}
- if(readonly){['pfe-toolbar','pfe-hint','pfe-toast','pfe-editor-script','pfe-editor-style'].forEach(id=>copy.querySelector('#'+id)?.remove());}
- const output='<!DOCTYPE html>\n'+copy.outerHTML;
- download(readonly?originalName:originalName.replace(/\.html$/, '_editable.html'),output);
- toast(readonly?'최종 읽기용 HTML을 저장했습니다':'편집 기능이 포함된 HTML을 저장했습니다');
-}
-document.addEventListener('click',e=>{if(!editing)return;
- if(e.target.closest('#pfe-toolbar,#pfe-hint'))return;
- const el=chooseTarget(e.target);
- if(el){e.preventDefault();e.stopImmediatePropagation();select(el)}
-},true);
-document.addEventListener('input',e=>{if(!editing||!selected||!selected.contains(e.target)&&selected!==e.target)return;
- setStatus('수정 중…');clearTimeout(timer);timer=setTimeout(()=>{if(selected){P.patch(selected);setStatus('자동 저장됨 · HTML 내보내기로 파일 보관')}},400);
-},true);
-document.addEventListener('paste',e=>{if(!editing||!selected||!selected.contains(e.target)&&selected!==e.target)return;
- e.preventDefault();const text=e.clipboardData?.getData('text/plain')||'';document.execCommand('insertText',false,text);
-},true);
-document.addEventListener('selectionchange',()=>{const sel=window.getSelection();if(sel?.rangeCount)lastRange=sel.getRangeAt(0).cloneRange()});
-const takeRange=()=>{if(selected&&lastRange){const s=window.getSelection();s.removeAllRanges();try{s.addRange(lastRange)}catch(_){}}};
-toggle.addEventListener('click',()=>mode(!editing));
-$('pfe-save').addEventListener('click',persist);
-$('pfe-export-edit').addEventListener('click',()=>exportHtml(false));
-$('pfe-export-read').addEventListener('click',()=>exportHtml(true));
-$('pfe-print').addEventListener('click',()=>{flush();window.print()});
-$('pfe-reset').addEventListener('click',()=>{if(!confirm('이 브라우저에 저장된 편집 내용을 모두 취소하고 파일 원고로 복원할까요?'))return;flush();P.reset();mode(false);setStatus('파일 원고로 복원됨');toast('브라우저 수정본을 초기화했습니다')});
-bold.addEventListener('mousedown',e=>e.preventDefault());link.addEventListener('mousedown',e=>e.preventDefault());
-bold.addEventListener('click',()=>{if(!selected)return;takeRange();document.execCommand('bold');P.patch(selected)});
-link.addEventListener('click',()=>{if(!selected)return;const href=prompt('링크 주소를 입력하세요 (https:// 또는 .html)');if(!href)return;
- if(!/^(https:\/\/|\.?\.?\/|[a-zA-Z0-9_\-]+\.html(?:[?#].*)?$)/.test(href)){alert('https:// 또는 상대경로 .html 링크만 허용합니다.');return;}
- takeRange();if(selected.matches('a')){P.setHref(selected,href);P.patch(selected)}else{document.execCommand('createLink',false,href);P.patch(selected)};
-});
-window.addEventListener('beforeunload',()=>{if(selected)P.patch(selected)});
-mode(false);
-})();</script></body></html>
+</body></html>
