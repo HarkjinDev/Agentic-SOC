@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/agentic-soc-banner.svg" alt="Agentic SOC — ROOT, L1, L2, L3 investigation pipeline and evidence audit trail" width="100%" />
+<img src="app/web/agentic-soc-banner.svg" alt="Agentic SOC — ROOT, L1, L2, L3 investigation pipeline and evidence audit trail" width="100%" />
 
 # Agentic SOC
 
@@ -169,7 +169,7 @@ Agentic-SOC/
 ├── attack-data/         # Offline MITRE ATT&CK data
 ├── scripts/             # Init, install check, smoke tests
 ├── tests/               # Regression and clean-install tests
-├── docs/images/         # README visual assets
+├── app/web/             # Web UI and README visual assets
 ├── .github/workflows/   # Continuous integration
 ├── compose.yaml
 ├── Dockerfile
