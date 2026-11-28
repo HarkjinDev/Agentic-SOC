@@ -75,7 +75,9 @@ python3 scripts/check_install.py --url http://127.0.0.1:8001 --expect-empty
 4. **케이스 분석**에서 제공된 시나리오를 선택한 뒤 Docker Agent 엔진으로 실행합니다.
 5. 완료 후 **Timeline → Fact / Finding → Tools / Skills → Markdown 보고서**를 확인합니다.
 
-API 키는 웹에서 등록할 수 있으며 저장된 원문은 화면에 다시 표시되지 않습니다. 외부 모델 사용 시 **요금·호출 한도·제공자 정책**이 적용됩니다.
+API 키는 웹에서 등록할 수 있으며 저장된 원문은 화면에 다시 표시되지 않습니다. 
+
+외부 모델 사용 시 **요금·호출 한도·제공자 정책**이 적용됩니다.
 
 <details>
 <summary><strong>외부 API 키 없이 기능 확인하기</strong></summary>
