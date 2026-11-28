@@ -20,7 +20,11 @@ ADMIN={'X-Admin-Token':'test-admin'}
 def test_distribution_is_clean():
     assert {p.name for p in ROOT.glob('*.md')}=={'README.md'}
     assert {p.stem for p in (ROOT/'samples').glob('*.json')}==set(CASES)
-    assert not (ROOT/'portfolio').exists() and not (ROOT/'docs').exists()
+    # A static Pages portfolio is part of the distribution; docs/ remains excluded.
+    assert (ROOT/'portfolio/index.html').is_file()
+    assert (ROOT/'portfolio/Agentic_SOC_Architecture_Portfolio.html').is_file()
+    assert (ROOT/'portfolio/Agentic_SOC_Execution_Portfolio_Demo.html').is_file()
+    assert not (ROOT/'docs').exists()
     assert not list(ROOT.glob('UPGRADE*.md'))
     assert {p.name for p in (ROOT/'scripts').iterdir() if p.is_file()} == {
         'init_env.py','check_install.py','smoke_portfolio_cases.py','sync_attack.py'}
