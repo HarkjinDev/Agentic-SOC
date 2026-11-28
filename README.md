@@ -120,16 +120,22 @@ Ollama 모델 설치·실행 준비 및 역할별 모델 선택은 별도로 필
 | **05 · ATT&CK 라이브러리** | 오프라인 Enterprise ATT&CK 기법 검색, 전술 필터, 기법 ID·설명 확인 |
 | **06 · 환경 설정** | Ollama, OpenAI, Anthropic, Gemini, OpenRouter 제공자 선택, ROOT/L1/L2/L3 모델 구성, API 키·연결 상태·읽기 전용 도구 확인 |
 
-```mermaid
-flowchart LR
-    UI["Agentic SOC Web UI"]
-    UI --> DASH["Dashboard<br/>Cases · Skills · Agent status"]
-    UI --> CASE["Cases & Events<br/>Sample JSON · Engines · Runs"]
-    UI --> EVAL["Model Evaluation<br/>L1/L2/L3 · Case comparison"]
-    UI --> SKILL["Skill Library<br/>Local 16 · Upstream 818"]
-    UI --> ATTACK["ATT&CK Library<br/>Offline enterprise catalog"]
-    UI --> CONFIG["Model Settings<br/>Providers · API · Tool status"]
-```
+### 실제 웹 UI 스크린샷
+
+<table>
+  <tr>
+    <td align="center" width="33%"><strong>01 · 대시보드</strong><br/><a href="app/web/screenshots/01-dashboard.jpg"><img src="app/web/screenshots/01-dashboard.jpg" alt="Agentic SOC 대시보드 — 운영 현황, 분석 흐름 및 실행 중 Agent" width="100%"/></a></td>
+    <td align="center" width="33%"><strong>02 · 케이스 분석</strong><br/><a href="app/web/screenshots/02-case-analysis.jpg"><img src="app/web/screenshots/02-case-analysis.jpg" alt="Agentic SOC 케이스 분석 — 샘플 시나리오, 실행 엔진, 분석 타임라인" width="100%"/></a></td>
+    <td align="center" width="33%"><strong>03 · 모델 평가</strong><br/><a href="app/web/screenshots/03-model-evaluation.jpg"><img src="app/web/screenshots/03-model-evaluation.jpg" alt="Agentic SOC 모델 평가 — 레벨별 성능 및 케이스별 비교" width="100%"/></a></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>04 · Skill 라이브러리</strong><br/><a href="app/web/screenshots/04-skill-library.jpg"><img src="app/web/screenshots/04-skill-library.jpg" alt="Agentic SOC Skill 라이브러리 — 스킬 검색 및 접근 정책" width="100%"/></a></td>
+    <td align="center"><strong>05 · ATT&CK 라이브러리</strong><br/><a href="app/web/screenshots/05-attack-library.jpg"><img src="app/web/screenshots/05-attack-library.jpg" alt="Agentic SOC ATT&CK 라이브러리 — 오프라인 기법 검색" width="100%"/></a></td>
+    <td align="center"><strong>06 · 환경 설정</strong><br/><a href="app/web/screenshots/06-model-settings.jpg"><img src="app/web/screenshots/06-model-settings.jpg" alt="Agentic SOC 환경 설정 — 모델 제공자, 역할별 모델 및 도구 상태" width="100%"/></a></td>
+  </tr>
+</table>
+
+<sub>각 이미지를 클릭하면 원본 크기로 확인할 수 있습니다. 화면은 로컬 PoC의 캡처이며 운영 데이터나 실제 위협 탐지 실적을 뜻하지 않습니다.</sub>
 
 **화면 구성 해석 시 주의:** 스크린샷의 '로컬 API 연결됨'은 웹 앱과 로컬 API 사이의 연결 상태이며, 외부 LLM API 요청이나 모든 Agent 분석의 성공을 뜻하지 않습니다. 실행 이력이 없는 초기 설치에서는 케이스 수 및 모델 평가 차트가 비어 있을 수 있습니다. 화면의 Skill 카탈로그 등록 수와 실제 자동 실행 허용 범위도 서로 다릅니다.
 
