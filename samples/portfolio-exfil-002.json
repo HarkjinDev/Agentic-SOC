@@ -1,0 +1,97 @@
+{
+  "title": "CASE-EXFIL-002 · External upload and possible data exposure (synthetic)",
+  "source": "synthetic-portfolio-case",
+  "category": "exfiltration",
+  "portfolio_case_id": "EXFIL-002",
+  "note": "Proxy/NetFlow/EDR/DLP/CASB + reported approval gap. Byte counts and DLP classifications do not prove actual data disclosure. Synthetic training data, documentation-only addresses; unverified external claims and no automated response.",
+  "events": [
+    {
+      "id": "ex-proxy-01",
+      "source_type": "proxy",
+      "action": "upload",
+      "user": "a.demo",
+      "source_ip": "192.0.2.41",
+      "destination_ip": "203.0.113.88",
+      "host": "ws-accounting-01",
+      "domain": "storage.partner.example",
+      "destination_port": 443,
+      "bytes_uploaded": 734003200,
+      "timestamp": "2026-11-18T14:00:00+09:00",
+      "app": "browser"
+    },
+    {
+      "id": "ex-netflow-01",
+      "source_type": "netflow",
+      "action": "outbound",
+      "user": "a.demo",
+      "host": "ws-accounting-01",
+      "src_ip": "192.0.2.41",
+      "dst_ip": "203.0.113.88",
+      "dst_port": 443,
+      "bytes_out": 760217600,
+      "timestamp": "2026-11-18T14:03:00+09:00"
+    },
+    {
+      "id": "ex-edr-01",
+      "source_type": "edr",
+      "action": "process_created",
+      "user": "a.demo",
+      "host": "ws-accounting-01",
+      "process_name": "7z.exe",
+      "parent_process": "explorer.exe",
+      "process_guid": "{22222222-3333-4444-5555-000000000001}",
+      "timestamp": "2026-11-18T13:48:00+09:00"
+    },
+    {
+      "id": "ex-edr-02",
+      "source_type": "edr",
+      "action": "file_access_reported",
+      "user": "a.demo",
+      "host": "ws-accounting-01",
+      "process_name": "7z.exe",
+      "file_count": 147,
+      "path_class": "finance_shared_drive",
+      "timestamp": "2026-11-18T13:51:00+09:00"
+    },
+    {
+      "id": "ex-dlp-01",
+      "source_type": "dlp",
+      "action": "policy_alert",
+      "user": "a.demo",
+      "host": "ws-accounting-01",
+      "classification": "restricted_reported",
+      "file_count": 147,
+      "timestamp": "2026-11-18T13:59:00+09:00",
+      "destination_domain": "storage.partner.example"
+    },
+    {
+      "id": "ex-casb-01",
+      "source_type": "casb",
+      "action": "upload",
+      "user": "a.demo",
+      "host": "ws-accounting-01",
+      "domain": "storage.partner.example",
+      "bytes_uploaded": 734003200,
+      "app_status": "unapproved_destination_reported",
+      "timestamp": "2026-11-18T14:00:02+09:00"
+    },
+    {
+      "id": "ex-approval-01",
+      "source_type": "approval",
+      "action": "not_found_in_supplied_records",
+      "user": "a.demo",
+      "host": "ws-accounting-01",
+      "destination_domain": "storage.partner.example",
+      "timestamp": "2026-11-18T13:50:00+09:00"
+    },
+    {
+      "id": "ex-dns-01",
+      "source_type": "dns",
+      "source_ip": "192.0.2.41",
+      "host": "ws-accounting-01",
+      "domain": "storage.partner.example",
+      "action": "query",
+      "timestamp": "2026-11-18T13:59:50+09:00"
+    }
+  ]
+}

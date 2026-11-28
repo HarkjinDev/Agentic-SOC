@@ -1,6 +1,23 @@
-.venv/
-__pycache__/
-*.py[cod]
 .env
+__pycache__/
 .pytest_cache/
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+.venv/
+data/*
+!data/.gitkeep
+
+.env.*
+!.env.example
+
+# Upstream Skills and offline ATT&CK snapshot are tracked for the v1.0 GitHub release.
+
+# Local runtime databases, logs, platform artifacts
+*.sqlite
+*.sqlite3
+*.db-journal
+*.log
 .DS_Store
+logs/

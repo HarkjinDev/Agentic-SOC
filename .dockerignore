@@ -1,5 +1,20 @@
 .git
-.venv
 .env
+.venv
+.pytest_cache
 __pycache__
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+*.egg-info
+skills/upstream
+data
+*.zip
 tests
+README*.pdf
+
+attack-data
+# The public demo admin bootstrap creates .env.before_demo_admin backups.
+.env.*
+!.env.example

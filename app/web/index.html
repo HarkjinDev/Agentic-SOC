@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Agentic SOC · 운영 대시보드</title>
+<link href="/assets/style.css?v=1.0.2" rel="stylesheet"/>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+<div aria-label="SOC" class="brand-icon">S<span>●</span></div>
+<button class="rail-btn active" data-section="overview" title="대시보드">◫</button>
+<button class="rail-btn" data-section="cases" title="Cases">▤</button>
+<button class="rail-btn" data-section="skills" title="Skills">✦</button>
+<button class="rail-btn" data-section="evaluations" title="Evaluation">▥</button>
+<button class="rail-btn" data-section="attack" title="ATT&amp;CK 라이브러리">◎</button><button class="rail-btn" data-section="settings" title="Settings">⚙</button>
+<span class="rail-spacer"></span>
+<span class="rail-status" title="Dashboard local-only"></span>
+</aside>
+<aside class="sidebar">
+<header class="sidebar-heading">
+
+<div class="workspace-title">Agentic SOC <span class="tiny">v1.0.2</span></div>
+</header>
+<div class="side-section-label">모니터링</div>
+<button class="side-link selected" data-section="overview"><span class="nav-icon">◈</span> 대시보드 <span class="dot"></span></button>
+<button class="side-link" data-section="cases"><span class="nav-icon">▦</span> 케이스 · 이벤트</button>
+<div class="side-section-label">관리</div>
+<button class="side-link" data-section="evaluations"><span class="nav-icon">▥</span> 모델 평가</button>
+<button class="side-link" data-section="skills"><span class="nav-icon">✧</span> Skill 라이브러리 <span class="side-counter" id="sideSkillCount">–</span></button><button class="side-link" data-section="attack"><span class="nav-icon">◎</span> ATT&amp;CK 라이브러리</button>
+<button class="side-link" data-section="settings"><span class="nav-icon">⚙</span> 환경 설정</button>
+<div class="sidebar-footer"><span class="avatar">AI</span><div><strong>Agentic SOC 로컬 환경</strong><small>로컬 배포 환경</small></div><span class="online"></span></div>
+</aside>
+<main class="main">
+<div class="topbar">
+<div class="breadcrumbs"><strong id="crumb">대시보드</strong></div>
+<div class="top-right"><span class="live-dot"></span><span id="systemStatus">API 연결 중</span><span class="top-separator"></span><span class="version">v1.0.2</span></div>
+</div>
+<div class="content">
+<section class="panel" id="panel-overview">
+<div class="heading"><div><div class="eyebrow">보안관제 · 에이전트 워크플로</div><h1>Agentic SOC 운영 현황</h1></div><button class="primary" id="newCaseBtn">+ 새 분석</button></div>
+
+<div class="kpis"><div class="kpi"><div class="kpi-label">총 케이스</div><div class="kpi-value" id="statCases">0</div><span class="kpi-sub">로컬 저장</span></div><div class="kpi"><div class="kpi-label">Skill 등록</div><div class="kpi-value" id="statSkills">0</div><span class="kpi-sub" id="upstreamText">로컬 Skill</span></div><div class="kpi"><div class="kpi-label">에이전트 단계</div><div class="kpi-value">03</div><span class="kpi-sub">L1 → L2 → L3</span></div><div class="kpi"><div class="kpi-label">실행 상태</div><div class="kpi-value mini" id="statRun">대기</div><span class="kpi-sub" id="runModeText">실행 중인 케이스 없음</span></div></div>
+<div class="area-title"><div><h2>분석 흐름</h2><p>INGEST 정규화 → ROOT 조정 → L1/L2/L3 분석</p></div></div>
+<div class="pipeline"><div class="pipeline-card"><span class="pipeline-num">01 / ENTRY</span><div class="pipeline-icon purple">◉</div><h3>L1 · Triage</h3><p>이벤트 분류 및 초기 위협 판단</p><div class="pipeline-foot">이벤트 분류</div></div><div class="pipeline-line"><span>→</span></div><div class="pipeline-card"><span class="pipeline-num">02 / INVESTIGATION</span><div class="pipeline-icon blue">⌕</div><h3>L2 · Investigator</h3><p>증거 상관분석 및 가설 검증</p><div class="pipeline-foot">증거 분석</div></div><div class="pipeline-line"><span>→</span></div><div class="pipeline-card"><span class="pipeline-num">03 / EXPERT</span><div class="pipeline-icon teal">✧</div><h3>L3 · Hunter</h3><p>위협 헌팅 및 탐지 개선안 도출, 침해사고 보고서 생성</p><div class="pipeline-foot">탐지 개선</div></div></div>
+<div class="board active-runs-board"><div class="board-head"><h2>실행 중인 Agent</h2><span class="tag" id="activeRunsCount">0건 실행 중</span></div><div id="activeRunsOverview" class="active-runs-content"><div class="muted inset">진행 중인 분석이 없습니다.</div></div><div class="input-hint active-run-warning">중지는 현재 분석 요청만 취소합니다. 외부 모델 제공자에서 이미 처리된 요청의 중단·비용 회수는 보장되지 않습니다.</div></div>
+<div class="two-col"><div class="board"><div class="board-head"><h2>현재 분석</h2><span class="tag" id="currentCaseStatus">케이스 없음</span></div><div class="muted inset" id="overviewCase">샘플 케이스를 선택해 시작하세요.</div><div class="board-foot"><button class="secondary" data-section="cases">케이스 화면으로 이동</button></div></div><div class="board"><div class="board-head"><h2>최근 활동</h2><span class="tag">TRACE</span></div><div class="activity-list" id="recentActivity"><div class="muted inset">활동 이력이 없습니다.</div></div></div></div>
+</section>
+<section class="panel hidden" id="panel-cases">
+<div class="heading"><div><div class="eyebrow">케이스 관리</div><h1>케이스 분석</h1><p>이벤트를 입력하고 실행한 뒤 단계별 결과를 확인하세요.</p></div><span class="tag">SQLite 저장</span></div>
+<div class="case-page-tabs" role="tablist" aria-label="케이스 메뉴">
+<button type="button" class="case-page-tab active" id="caseTabAnalyze" role="tab" aria-selected="true">사건 분석</button>
+<button type="button" class="case-page-tab" id="caseTabManage" role="tab" aria-selected="false">케이스 관리 · 조회/삭제</button>
+</div>
+<div id="caseAnalyzeTab"><div class="case-layout"><div class="board case-editor">
+<div class="board-head"><h2>이벤트 입력</h2><span class="tag">JSON</span></div>
+<div class="field"><label>샘플 케이스</label>
+<div class="choice-group compact-choice portfolio-case-choice" role="radiogroup" aria-label="샘플 케이스">
+<label><input type="radio" name="sample_case" value="portfolio-identity-001" checked><span>케이스 1<small>계정 탈취 · 내부 접근</small></span></label>
+<label><input type="radio" name="sample_case" value="portfolio-exfil-002"><span>케이스 2<small>정보유출 의심</small></span></label>
+<label><input type="radio" name="sample_case" value="portfolio-auth-003"><span>케이스 3<small>Password Spraying</small></span></label>
+<label><input type="radio" name="sample_case" value=""><span>직접 입력<small>JSON / 파일</small></span></label>
+</div><select id="samplePicker" hidden aria-hidden="true"><option value="">직접 입력</option></select></div>
+<div class="field"><div class="label-between"><label for="eventJson">이벤트 데이터</label><label class="file-link" for="jsonFile">↑ JSON 파일 불러오기</label><input accept=".json,application/json" hidden="" id="jsonFile" type="file"/></div><textarea id="eventJson" placeholder='{"category":"web", "title":"Suspicious access", "raw_log":"..."}' spellcheck="false"></textarea></div>
+<div class="field"><label>실행 엔진</label><div class="choice-group"><label><input checked="" name="engine" type="radio" value="docker-agent"/><span>Docker Agent <small>실제 AI 분석</small></span></label><label><input name="engine" type="radio" value="demo"/><span>Demo rules <small>모의 분석</small></span></label></div></div>
+<div class="field"><label>실행 방식</label><div class="choice-group" role="radiogroup" aria-label="실행 방식">
+<label><input type="radio" name="run_mode" value="sequential" checked><span>Sequential<small>L1 → L2 → L3</small></span></label>
+<label><input type="radio" name="run_mode" value="coordinator"><span>Coordinator<small>Agentic SOC · ROOT 단계별 재계획</small></span></label></div>
+<select id="modePicker" hidden aria-hidden="true"><option value="sequential">Sequential · L1 → L2 → L3</option><option value="coordinator">Coordinator · Agentic SOC (ROOT LLM 단계별 재계획)</option></select></div>
+
+<input id="toolMode" type="hidden" value="hybrid">
+<button class="primary full" id="createRunBtn">새 분석 실행</button><div class="input-hint" id="runHint">Coordinator는 ROOT Default 모델을 각 단계에서 호출하므로 추가 토큰 비용이 발생합니다. L3는 ROOT 검토 후 조건부 실행하며, 대응·차단 명령은 실행하지 않습니다.</div>
+</div>
+<div class="board case-results"><div class="board-head"><h2>현재 실행 상태</h2><span class="tag" id="currentStage">대기</span></div><div id="activeRunsCases" class="active-runs-content"><div class="muted inset">진행 중인 분석이 없습니다.</div></div><div class="board-head"><div><h2>실행 타임라인 <small class="muted">(KST)</small></h2><span class="muted" id="runIdText">실행 선택 없음</span></div><div class="run-result-actions"><button class="secondary stop-run-button" id="stopRunBtn" type="button" disabled title="선택한 실행 중지">■ 실행 중지</button><button class="secondary" id="downloadMarkdownBtn" type="button" disabled title="분석 완료 후 저장할 수 있습니다">↓ MD 저장</button><span class="tag" id="traceStatus">대기</span></div></div><div class="channel-tabs" id="channelTabs"><button class="chip active" data-channel="all">전체</button><button class="chip" data-channel="L1">L1</button><button class="chip" data-channel="L2">L2</button><button class="chip" data-channel="L3">L3</button><button class="chip" data-channel="tools">도구</button></div><div class="timeline" id="timeline"><div class="empty-state"><span class="empty-symbol">◎</span><strong>분석 이력이 없습니다</strong><p>케이스를 선택해 분석을 시작하세요.</p></div></div><div class="board-head"><h2>분석 결과 (Finding)</h2><span class="tag" id="findingCount">0건</span></div><div class="finding-ledger" id="findingLedger"><div class="muted">분석 결과가 없습니다.</div></div>
+<div class="board-head"><h2>Fact 증거 원장</h2><span class="tag" id="factCount">0건</span></div><div class="fact-ledger" id="factLedger"><div class="muted">기록된 Fact가 없습니다.</div></div>
+<div class="board-head"><h2>Skills · 레벨별 사용</h2></div><div class="execution-usage" id="runSkills"><div class="muted">Skill 사용 이력이 없습니다.</div></div>
+<div class="board-head"><h2>Tools · 레벨별 실행</h2></div><div class="execution-usage" id="runTools"><div class="muted">Tool 실행 이력이 없습니다.</div></div>
+<div class="board-head"><h2>실행 성능</h2><span class="tag">실행시간</span></div><div class="metrics-content muted" id="runMetrics">성능 기록이 없습니다.</div></div></div>
+<div class="area-title"><h2>최근 케이스</h2></div><div class="board"><div class="case-list muted inset" id="caseList">등록된 케이스가 없습니다.</div></div></div>
+<div class="hidden" id="caseManageTab">
+  <div class="board"><div class="board-head"><h2>저장된 케이스 관리</h2></div>
+  <div class="field"><label for="caseManageSearch">케이스 검색</label><input id="caseManageSearch" placeholder="제목 또는 케이스 ID" autocomplete="off"/></div>
+  <div id="caseManageList" class="case-manage-list"><div class="muted inset">저장된 케이스가 없습니다.</div></div>
+  <div class="case-manage-pagination"><button class="secondary" id="caseManagePrev" type="button">이전</button><span id="caseManagePage">1 페이지</span><button class="secondary" id="caseManageNext" type="button">다음</button></div>
+  </div>
+</div>
+</section>
+<section class="panel hidden" id="panel-skills">
+<div class="heading"><div><div class="eyebrow">지식 · 접근 정책</div><h1>Skill 라이브러리</h1><p>Skill을 조회하고 에이전트별 적용 여부를 설정합니다.</p><p class="skill-provenance">외부 Skill 출처: <a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills/" target="_blank" rel="noopener noreferrer">Anthropic-Cybersecurity-Skills (GitHub)</a> · 비공식 커뮤니티 프로젝트</p></div><button class="secondary" id="reindexBtn">↻ 다시 색인</button></div>
+
+<div class="board"><div class="skill-controls"><input id="skillSearch" placeholder="Skill 이름·분야 검색" type="search"/><select id="skillLevel"><option value="">전체 레벨</option><option>L1</option><option>L2</option><option>L3</option></select><select id="skillEnabled"><option value="">전체 상태</option><option value="true">사용</option><option value="false">미사용</option></select><button class="secondary" id="skillFindBtn">검색</button></div><div class="skill-split"><div class="skill-list" id="skillList"><div class="muted inset">Skill 불러오는 중...</div></div><div class="skill-detail" id="skillDetail"><div class="empty-state"><span class="empty-symbol">✧</span><strong>Skill 선택</strong><p>Skill 내용과 접근 정책을 확인하세요.</p></div></div></div><div class="inset"><button class="secondary" id="skillMoreBtn">더 보기</button></div></div>
+</section>
+<section class="panel hidden" id="panel-attack">
+<div class="heading"><div><div class="eyebrow">MITRE ATT&amp;CK · OFFLINE STIX</div><h1>ATT&amp;CK 라이브러리</h1><p>로컬에 설치한 Enterprise ATT&amp;CK 공격기법을 검색하고 확인합니다.</p></div><span class="tag" id="attackCatalogStatus">상태 확인 중</span></div>
+<div class="board"><div class="skill-controls"><input id="attackSearch" placeholder="기법 ID 또는 이름 검색 (예: T1059, PowerShell)" type="search"/><select id="attackTactic"><option value="">전체 전술</option></select><button class="secondary" id="attackSearchBtn">검색</button></div><p class="muted attack-help" id="attackCatalogInfo">현재 데이터 확인 중...</p>
+<div class="skill-split"><div class="skill-list" id="attackList"><div class="muted inset">ATT&amp;CK 목록을 불러오는 중입니다.</div></div><div class="skill-detail" id="attackDetail"><div class="empty-state"><strong>공격기법 선택</strong><p>왼쪽에서 기법을 선택하면 설명과 전술을 볼 수 있습니다.</p></div></div></div>
+<div class="inset"><button class="secondary hidden" id="attackMoreBtn">더 보기</button></div></div>
+</section><section class="panel hidden" id="panel-evaluations">
+<div class="heading"><div><div class="eyebrow">MODEL EVALUATION</div><h1>모델 평가</h1><p>기존 실행 이력의 성능과 케이스 분석 결과를 비교합니다.</p></div></div>
+<div class="board eval-board"><div class="board-head"><h2>레벨별 성능</h2></div>
+<div class="level-tabs" id="evalLevelTabs"><button class="chip active" data-eval-level="L1">L1</button><button class="chip" data-eval-level="L2">L2</button><button class="chip" data-eval-level="L3">L3</button></div>
+<div class="eval-table-wrap" id="evalLevelSummary"><div class="muted inset">모델 실행 이력을 불러오는 중입니다.</div></div>
+<small class="muted">동일 레벨 안에서도 입력 데이터·도구·Skill이 다르면 직접적인 모델 우열 비교에 주의해야 합니다. 평균 토큰 속도는 완료된 실행의 출력 토큰 ÷ 모델 호출 경과시간 기준이며 네트워크 지연을 포함합니다. 비용은 Docker Agent 보고 기준입니다.</small>
+</div>
+<div class="board eval-board"><div class="board-head"><h2>케이스별 비교</h2></div>
+<div class="compare-grid">
+<div class="compare-side"><h3>Case 1</h3><label for="evalLeftCase">케이스 선택</label><select id="evalLeftCase"><option value="">케이스 선택</option></select><div class="compare-result muted" id="evalLeftResult">케이스를 선택하세요.</div></div>
+<div class="compare-side"><h3>Case 2</h3><label for="evalRightCase">케이스 선택</label><select id="evalRightCase"><option value="">케이스 선택</option></select><div class="compare-result muted" id="evalRightResult">케이스를 선택하세요.</div></div>
+</div><small class="muted">각 케이스에서 가장 최근에 완료된 분석을 자동으로 표시합니다. 완료된 분석이 없으면 최신 실행을 표시합니다. 서로 다른 사건의 수치는 직접적인 모델 우열 비교에 사용하지 마세요.</small></div>
+</section>
+<section class="panel hidden" id="panel-settings">
+<div class="heading"><div><div class="eyebrow">MODEL CONFIGURATION</div><h1>모델 설정</h1></div></div>
+<div class="settings-grid"><div class="board"><div class="board-head"><h2>모델 구성</h2><span class="tag">DOCKER AGENT</span></div>
+<div class="field"><label>모델 제공자</label>
+<div class="choice-group compact-choice provider-choice" role="radiogroup" aria-label="모델 제공자">
+<label><input type="radio" name="model_provider" value="ollama"><span>Ollama<small>로컬 / 원격</small></span></label>
+<label><input type="radio" name="model_provider" value="openai"><span>OpenAI<small>API</small></span></label>
+<label><input type="radio" name="model_provider" value="anthropic"><span>Anthropic<small>API</small></span></label>
+<label><input type="radio" name="model_provider" value="gemini" checked><span>Gemini<small>API</small></span></label>
+<label><input type="radio" name="model_provider" value="openrouter"><span>OpenRouter<small>API</small></span></label>
+</div><select id="providerSelect" hidden aria-hidden="true"><option value="ollama">Ollama</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="gemini">Gemini</option><option value="openrouter">OpenRouter</option></select></div>
+<div class="field hidden" id="ollamaEndpointField"><label for="ollamaBaseUrl">Ollama 서버 주소</label><input id="ollamaBaseUrl" type="url" inputmode="url" placeholder="http://host.docker.internal:11434" autocomplete="url" value="http://ollama:11434"/><small>Docker Compose Ollama: <code>http://ollama:11434</code> · Mac/Windows 호스트: <code>http://host.docker.internal:11434</code> · 원격: <code>http://192.168.0.10:11434</code>. 주소는 Docker 컨테이너에서 접근할 수 있어야 하며, 인증되지 않은 Ollama 포트를 인터넷에 공개하지 마세요.</small></div>
+<div class="credential-panel" id="credentialPanel">
+  <div class="board-head"><h2>API 키 · 웹 등록</h2><span class="tag" id="credentialBadge">상태 확인 전</span></div>
+  <div class="field"><label for="providerApiKey">선택한 제공자의 API 키</label>
+    <input type="password" id="providerApiKey" placeholder="API Key 입력 (등록 후 다시 표시되지 않음)" autocomplete="off" spellcheck="false"/>
+    <small id="credentialHint">관리자 토큰 입력 후 등록하세요. 키는 브라우저 저장소에 보관하지 않고 서버에 암호화해 저장합니다.</small></div>
+  <div class="credential-buttons"><button type="button" class="secondary" id="saveApiKeyBtn">키 등록 / 변경</button><button type="button" class="secondary" id="deleteApiKeyBtn">등록한 키 삭제</button><button type="button" class="secondary" id="refreshApiKeysBtn">등록 상태 갱신</button></div>
+  </div>
+<div class="field"><label for="modelInput">기본 모델 ID</label><input id="modelInput" placeholder="gemini-3.1-flash-lite"/><small>OpenRouter 예: 기본 모델 <code>qwen/qwen3.8-flash</code></small></div>
+<div class="field"><label>에이전트별 모델</label><small>기본 모델과 다르게 지정할 때만 <code>provider/model</code> 형식으로 입력합니다. 비워두면 기본 모델을 사용합니다.</small></div>
+<div class="field"><label for="roleRoot">ROOT · 조정</label><input id="roleRoot" placeholder="기본 모델 사용"/></div>
+<div class="field"><label for="roleL1">L1 · 초기 분석</label><input id="roleL1" placeholder="기본 모델 사용"/></div>
+<div class="field"><label for="roleL2">L2 · 심층 분석</label><input id="roleL2" placeholder="기본 모델 사용"/></div>
+<div class="field"><label for="roleL3">L3 · 위협 헌팅</label><input id="roleL3" placeholder="기본 모델 사용"/></div>
+<div class="field admin-token-field"><label for="adminToken">관리자 토큰 · 포트폴리오 데모 자동 입력</label>
+<input autocomplete="off" id="adminToken" placeholder="데모 토큰 자동 입력" type="password" spellcheck="false"/>
+<div class="admin-token-controls">
+  <label class="admin-token-remember"><input type="checkbox" id="rememberAdminToken"/> 이 브라우저에서 계속 기억</label>
+  <button type="button" id="forgetAdminToken" class="secondary">저장값 지우기</button>
+</div>
+<small id="adminTokenStorageHint" aria-live="polite">처음 열 때 데모 관리자 토큰이 자동 입력됩니다. 서버 .env의 SOC_ADMIN_TOKEN과 일치해야 합니다. 공개 배포에서는 누구나 관리자 기능을 사용할 수 있습니다.</small>
+</div>
+<div class="settings-actions"><button class="primary" id="saveSettings">저장 및 전체 연결 검증</button><button class="secondary" id="refreshModelStatus">상태 새로고침</button></div>
+<div class="input-hint" id="settingsMessage">연결 검증은 합성 데이터를 사용해 각 지정 모델에 실제 요청하며 API 비용이 발생할 수 있습니다.</div></div>
+<div class="board"><div class="board-head"><h2>모델 연결 상태</h2><span aria-live="polite" class="tag" id="modelStatusBadge">미검증</span></div>
+<div aria-live="polite" class="model-status-card" role="status"><div class="status-pair"><span>기본 모델</span><strong id="statusModel">—</strong></div><div class="status-pair"><span>Docker Agent</span><strong id="statusRuntime">확인 전</strong></div><div class="status-pair"><span>최근 검증</span><strong id="statusUpdated">—</strong></div><div class="model-status-roles" id="statusRoles"><div class="muted">검증 기록이 없습니다.</div></div></div>
+<div class="board-head"><h2>도구 상태</h2><span class="tag">READ-ONLY</span></div><div class="tools-list" id="toolsList"></div>
+</div></div>
+</section>
+</div>
+</main>
+</div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<script defer="" src="/assets/app.js?v=1.0.2"></script>
+</body>
+</html>

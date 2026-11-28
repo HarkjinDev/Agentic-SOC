@@ -1,0 +1,90 @@
+skills:
+  default_enabled: false
+  max_skills_per_agent_call: 3
+  allow_direct_script_execution: false
+  entries:
+    triaging-security-incident:
+      enabled: true
+      allowed_levels:
+      - L3
+    analyzing-web-server-logs-for-intrusion:
+      enabled: false
+      allowed_levels:
+      - L1
+      - L2
+    automating-ioc-enrichment:
+      enabled: false
+      allowed_levels:
+      - L2
+    building-threat-hunt-hypothesis-framework:
+      enabled: true
+      allowed_levels:
+      - L3
+    building-detection-rules-with-sigma:
+      enabled: false
+      allowed_levels:
+      - L3
+    soc-event-triage-demo:
+      enabled: true
+      allowed_levels:
+      - L1
+    soc-windows-auth-analysis-demo:
+      enabled: false
+      allowed_levels:
+      - L2
+    soc-web-log-analysis-demo:
+      enabled: false
+      allowed_levels:
+      - L2
+    soc-threat-hunt-demo:
+      enabled: true
+      allowed_levels:
+      - L3
+    soc-windows-process-demo:
+      enabled: false
+      allowed_levels:
+      - L2
+    soc-multisource-correlation-demo:
+      enabled: true
+      allowed_levels:
+      - L2
+    soc-identity-triage-v077:
+      enabled: true
+      allowed_levels:
+      - L1
+    soc-web-triage-v077:
+      enabled: true
+      allowed_levels:
+      - L1
+    soc-malware-triage-v077:
+      enabled: true
+      allowed_levels:
+      - L1
+    soc-identity-investigation-v077:
+      enabled: true
+      allowed_levels:
+      - L2
+    soc-web-investigation-v077:
+      enabled: true
+      allowed_levels:
+      - L2
+    soc-network-investigation-v077:
+      enabled: true
+      allowed_levels:
+      - L2
+    soc-credential-hunting-v077:
+      enabled: true
+      allowed_levels:
+      - L3
+    soc-detection-engineering-v077:
+      enabled: true
+      allowed_levels:
+      - L3
+    soc-incident-report-v077:
+      enabled: true
+      allowed_levels:
+      - L3
+    soc-endpoint-investigation-v077:
+      enabled: true
+      allowed_levels:
+      - L2

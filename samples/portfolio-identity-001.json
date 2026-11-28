@@ -1,0 +1,91 @@
+{
+  "title": "CASE-IDENTITY-001 · Account takeover / lateral access investigation (synthetic)",
+  "source": "synthetic-portfolio-case",
+  "category": "identity",
+  "portfolio_case_id": "IDENTITY-001",
+  "note": "VPN + AD 4624/4625 + MFA + firewall + Sysmon. Reported sequence is not proof of credential compromise, session linkage or remote-command misuse. Synthetic training data, documentation-only addresses; unverified external claims and no automated response.",
+  "events": [
+    {
+      "id": "id-vpn-01",
+      "source_type": "vpn",
+      "action": "success",
+      "user": "j.soc",
+      "source_ip": "203.0.113.42",
+      "host": "vpn-gw-01",
+      "device_id": "unknown-device-4",
+      "session_id": "vpn-demo-174",
+      "timestamp": "2026-11-18T09:00:00+09:00",
+      "location": "unrecognized_region"
+    },
+    {
+      "id": "id-mfa-01",
+      "source_type": "mfa",
+      "user": "j.soc",
+      "action": "success",
+      "source_ip": "203.0.113.42",
+      "device_id": "unknown-device-4",
+      "timestamp": "2026-11-18T09:00:04+09:00",
+      "session_id": "unlinked-mfa-991"
+    },
+    {
+      "id": "id-win-01",
+      "source_type": "windows",
+      "event_id": 4625,
+      "user": "j.soc",
+      "source_ip": "203.0.113.42",
+      "host": "srv-fin-02",
+      "logon_type": 10,
+      "timestamp": "2026-11-18T09:04:20+09:00"
+    },
+    {
+      "id": "id-win-02",
+      "source_type": "windows",
+      "event_id": 4624,
+      "user": "j.soc",
+      "source_ip": "203.0.113.42",
+      "host": "srv-fin-02",
+      "logon_type": 10,
+      "timestamp": "2026-11-18T09:05:01+09:00",
+      "logon_id": "0x4de3"
+    },
+    {
+      "id": "id-fw-01",
+      "source_type": "firewall",
+      "action": "allow",
+      "source_ip": "203.0.113.42",
+      "destination_ip": "192.0.2.52",
+      "destination_port": 3389,
+      "host": "vpn-gw-01",
+      "timestamp": "2026-11-18T09:05:02+09:00"
+    },
+    {
+      "id": "id-sysmon-01",
+      "source_type": "sysmon",
+      "event_id": 1,
+      "host": "srv-fin-02",
+      "image": "explorer.exe",
+      "ProcessGuid": "{11111111-2222-3333-4444-000000000001}",
+      "timestamp": "2026-11-18T09:07:00+09:00"
+    },
+    {
+      "id": "id-sysmon-02",
+      "source_type": "sysmon",
+      "event_id": 1,
+      "host": "srv-fin-02",
+      "image": "cmd.exe",
+      "parent_image": "explorer.exe",
+      "ProcessGuid": "{11111111-2222-3333-4444-000000000002}",
+      "ParentProcessGuid": "{11111111-2222-3333-4444-000000000001}",
+      "timestamp": "2026-11-18T09:07:08+09:00"
+    },
+    {
+      "id": "id-approval-01",
+      "source_type": "approval",
+      "user": "j.soc",
+      "host": "srv-fin-02",
+      "action": "not_found_in_supplied_records",
+      "timestamp": "2026-11-18T09:07:13+09:00",
+      "scope": "maintenance_check"
+    }
+  ]
+}

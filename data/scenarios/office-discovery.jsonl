@@ -1,3 +1,0 @@
-{"id": "office-1", "scenario": "office-discovery", "timestamp": "2026-10-19T00:00:00Z", "host": "demo-host-01", "user": "demo-user", "source": "synthetic-endpoint", "summary": "WINWORD.EXE spawned cmd.exe", "synthetic": true}
-{"id": "office-2", "scenario": "office-discovery", "timestamp": "2026-10-19T00:00:00Z", "host": "demo-host-01", "user": "demo-user", "source": "synthetic-endpoint", "summary": "cmd.exe spawned tasklist.exe", "synthetic": true}
-{"id": "office-3", "scenario": "office-discovery", "timestamp": "2026-10-19T00:00:00Z", "host": "demo-host-01", "user": "demo-user", "source": "synthetic-endpoint", "summary": "Host connected to synthetic destination 192.0.2.10", "synthetic": true}

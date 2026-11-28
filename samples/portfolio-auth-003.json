@@ -1,0 +1,89 @@
+{
+  "title": "CASE-AUTH-003 · Password spraying success assessment (synthetic)",
+  "source": "synthetic-portfolio-case",
+  "category": "authentication",
+  "portfolio_case_id": "AUTH-003",
+  "note": "Failures across four distinct accounts, followed by a success report and MFA. Shared IP may be NAT; session/actor identity and credential theft unverified. Synthetic training data, documentation-only addresses; unverified external claims and no automated response.",
+  "events": [
+    {
+      "id": "auth-f-01",
+      "source_type": "windows",
+      "event_id": 4625,
+      "user": "account_a",
+      "source_ip": "203.0.113.74",
+      "host": "idp-01",
+      "logon_type": 3,
+      "timestamp": "2026-11-18T15:00:00+09:00"
+    },
+    {
+      "id": "auth-f-02",
+      "source_type": "windows",
+      "event_id": 4625,
+      "user": "account_b",
+      "source_ip": "203.0.113.74",
+      "host": "idp-01",
+      "logon_type": 3,
+      "timestamp": "2026-11-18T15:01:00+09:00"
+    },
+    {
+      "id": "auth-f-03",
+      "source_type": "windows",
+      "event_id": 4625,
+      "user": "account_c",
+      "source_ip": "203.0.113.74",
+      "host": "idp-01",
+      "logon_type": 3,
+      "timestamp": "2026-11-18T15:02:00+09:00"
+    },
+    {
+      "id": "auth-f-04",
+      "source_type": "windows",
+      "event_id": 4625,
+      "user": "account_d",
+      "source_ip": "203.0.113.74",
+      "host": "idp-01",
+      "logon_type": 3,
+      "timestamp": "2026-11-18T15:03:00+09:00"
+    },
+    {
+      "id": "auth-s-01",
+      "source_type": "windows",
+      "event_id": 4624,
+      "user": "account_b",
+      "source_ip": "203.0.113.74",
+      "host": "idp-01",
+      "logon_type": 3,
+      "timestamp": "2026-11-18T15:04:00+09:00",
+      "logon_id": "0x99a"
+    },
+    {
+      "id": "auth-mfa-01",
+      "source_type": "mfa",
+      "user": "account_b",
+      "action": "success",
+      "source_ip": "203.0.113.74",
+      "device_id": "registered-device-2",
+      "timestamp": "2026-11-18T15:04:06+09:00",
+      "session_id": "mfa-synthetic-022"
+    },
+    {
+      "id": "auth-vpn-01",
+      "source_type": "vpn",
+      "user": "account_b",
+      "action": "success",
+      "source_ip": "203.0.113.74",
+      "host": "vpn-gw-01",
+      "timestamp": "2026-11-18T15:04:12+09:00",
+      "session_id": "vpn-synthetic-188"
+    },
+    {
+      "id": "auth-baseline-01",
+      "source_type": "iam",
+      "user": "account_b",
+      "action": "shared_nat_possible",
+      "source_ip": "203.0.113.74",
+      "timestamp": "2026-11-18T15:04:13+09:00",
+      "note": "analyst_verification_required"
+    }
+  ]
+}

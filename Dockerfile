@@ -1,10 +1,14 @@
-FROM python:3.11-slim
-WORKDIR /app
-COPY requirements.lock.txt .
-RUN pip install --no-cache-dir -r requirements.lock.txt
-COPY soc soc
-COPY services services
-COPY data data
-RUN useradd --uid 10001 --create-home soc
+FROM python:3.12-slim
+WORKDIR /srv
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app app
+COPY skills skills
+COPY samples samples
+COPY agents agents
+RUN useradd -m -u 10001 soc && mkdir -p /srv/data && chown -R soc:soc /srv/data \
+    && chmod -R a+rX /srv/app /srv/skills /srv/samples /srv/agents
 USER soc
-CMD ["uvicorn", "services.core.app:app", "--host", "0.0.0.0", "--port", "8000"]
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

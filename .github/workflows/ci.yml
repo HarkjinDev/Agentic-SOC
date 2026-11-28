@@ -1,0 +1,39 @@
+name: Verify clean installation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  release-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install offline test dependencies
+        run: python -m pip install -r requirements.txt 'pytest>=8,<10' 'pytest-asyncio>=0.24,<2'
+      - name: Validate API/Tool tests without paid model calls
+        run: python -m pytest -q
+      - name: Create isolated config and validate Docker Compose
+        run: |
+          python scripts/init_env.py
+          docker compose --profile agent config -q
+          docker compose --profile agent config --volumes
+      - name: Build and boot empty database server
+        run: |
+          docker compose build soc-web
+          docker compose up -d soc-web
+          for i in $(seq 1 40); do
+            if python scripts/check_install.py --expect-empty; then exit 0; fi
+            sleep 3
+          done
+          docker compose ps
+          docker compose logs --no-color --tail=150 soc-web
+          exit 1
+      - name: Verify empty SQLite without provider credentials
+        run: |
+          docker compose exec -T soc-web python -c "import sqlite3; c=sqlite3.connect('/srv/data/soc.db'); assert c.execute('select count(*) from cases').fetchone()[0] == 0; assert c.execute('select count(*) from case_runs').fetchone()[0] == 0; print('fresh database: zero cases and runs')"
+      - name: Clean up containers
+        if: always()
+        run: docker compose down || true
