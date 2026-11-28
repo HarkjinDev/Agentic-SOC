@@ -9,6 +9,8 @@
 보안 이벤트를 조사하는 **Docker 기반 Agentic SOC PoC**입니다.  
 ROOT → L1 → L2 → L3 역할별 AI 분석, 읽기 전용 Harness 도구, 근거를 추적할 수 있는 Fact·Finding 원장을 하나의 웹 UI에서 시연합니다.
 
+[Portfolio](https://harkjindev.github.io/Agentic-SOC/)
+
 [![CI](https://img.shields.io/github/actions/workflow/status/HarkjinDev/Agentic-SOC/ci.yml?branch=main&label=checks&style=flat-square)](https://github.com/HarkjinDev/Agentic-SOC/actions/workflows/ci.yml)
 ![Version](https://img.shields.io/badge/version-v1.0.2-2563eb?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square)
